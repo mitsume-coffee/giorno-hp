@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>合同会社Giorno | 小さなお店と現場の「困った」を、仕組みで解決する</title>
+<meta name="description" content="合同会社Giornoは、飲食・コンサルティング・AI開発・AIエージェント導入の4事業を行う会社です。店舗向けスタッフ業務パッケージ「店長代理」の開発・提供、自社カフェ三ツ目珈琲の運営、業務システムのコンサルティングを行っています。">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --green:#0A6B1E; --yellow:#FFED00; --olive:#6D1226;
+    --ink:#243024; --muted:#5d665d; --line:#e3e0d2; --bg:#f7f4e9; --card:#fff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); line-height:1.75;}
+  a{color:var(--green);}
+  .wrap{max-width:960px; margin:0 auto; padding:0 18px;}
+  header.site{background:#fff; border-bottom:1px solid var(--line);}
+  header.site .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:12px; padding-bottom:12px;}
+  .brand{font-weight:800; font-size:18px; color:var(--green); letter-spacing:.04em;}
+  .brand small{display:block; font-size:11px; color:var(--muted); font-weight:600; letter-spacing:.14em;}
+  .brand-logo{height:46px; width:auto; display:block;}
+  nav.main{display:flex; gap:18px; font-size:14px; align-items:center;}
+  nav.main a{color:var(--ink); text-decoration:none; font-weight:600;}
+  nav.main a:hover{color:var(--green);}
+  .cta-btn{display:inline-block; background:var(--green); color:#fff; text-decoration:none; font-weight:700; padding:10px 20px; border-radius:999px; font-size:14px; transition:transform .25s ease, box-shadow .25s ease;}
+  .cta-btn:hover{transform:translateY(-2px); box-shadow:0 8px 18px rgba(10,107,30,.28);}
+  .cta-btn.yellow{background:var(--yellow); color:var(--ink);}
+  .cta-btn.white{background:#fff; color:var(--green);}
+  /* ヒーロー（アニメーション） */
+  .hero{position:relative; overflow:hidden; color:#fff; padding:64px 0 72px;
+    background:linear-gradient(160deg,#053A12 0%,#0A6B1E 45%,#22A04A 110%,#053A12 160%);
+    background-size:280% 280%; animation:heroShift 20s ease infinite;}
+  @keyframes heroShift{0%{background-position:0% 40%;}50%{background-position:100% 60%;}100%{background-position:0% 40%;}}
+  .blob{position:absolute; border-radius:50%; pointer-events:none; filter:blur(1px);}
+  .blob.b1{width:340px; height:340px; right:-90px; top:-120px; background:radial-gradient(circle,rgba(142,124,195,.55),rgba(142,124,195,0) 65%); animation:drift 13s ease-in-out infinite alternate;}
+  .blob.b2{width:260px; height:260px; left:-70px; bottom:-110px; background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0) 65%); animation:drift 17s ease-in-out infinite alternate-reverse;}
+  .blob.b3{width:150px; height:150px; right:22%; bottom:-40px; background:radial-gradient(circle,rgba(127,178,229,.5),rgba(127,178,229,0) 65%); animation:drift 11s ease-in-out infinite alternate;}
+  @keyframes drift{from{transform:translate(0,0) scale(1);}to{transform:translate(-34px,26px) scale(1.12);}}
+  .hero .wrap{position:relative; z-index:1;}
+  .hero h1{font-size:34px; line-height:1.45; font-weight:800; margin-bottom:14px;}
+  .hero h1 .hl{background:linear-gradient(transparent 62%, rgba(255,237,0,.85) 62%); padding:0 2px;}
+  .hero p{font-size:16px; opacity:.95; max-width:680px;}
+  .hero .cta-row{margin-top:26px; display:flex; gap:12px; flex-wrap:wrap;}
+  html.js .rise{opacity:0; animation:rise .9s cubic-bezier(.2,.7,.3,1) forwards;}
+  html.js .rise.d1{animation-delay:.10s;} html.js .rise.d2{animation-delay:.28s;} html.js .rise.d3{animation-delay:.48s;}
+  @keyframes rise{from{opacity:0; transform:translateY(20px);}to{opacity:1; transform:none;}}
+  /* スクロールでふわっと表示 */
+  html.js [data-reveal]{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  html.js [data-reveal].revealed{opacity:1; transform:none;}
+  /* セクション共通 */
+  section{padding:52px 0;}
+  h2{font-size:24px; font-weight:800; color:var(--green); margin-bottom:8px;}
+  .sec-lead{color:var(--muted); margin-bottom:26px; font-size:15px;}
+  /* 事業カード */
+  .biz{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  .biz-card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 18px; transition:transform .25s ease, box-shadow .25s ease;}
+  .biz-card:hover{transform:translateY(-4px); box-shadow:0 12px 24px rgba(36,48,36,.10);}
+  .biz-card .icon{font-size:30px; margin-bottom:8px;}
+  .biz-card .kind{font-size:12px; font-weight:700; color:var(--olive); letter-spacing:.12em; margin-bottom:2px;}
+  .biz-card h3{font-size:18px; margin-bottom:8px;}
+  .biz-card p{font-size:14px; color:var(--muted);}
+  .biz-card .more{margin-top:12px; font-size:14px; font-weight:700;}
+  /* 店長代理の推し */
+  .push{background:var(--card); border:2px solid var(--green); border-radius:16px; padding:26px 22px;}
+  .push h3{font-size:20px; margin-bottom:10px;}
+  .push p{font-size:15px; color:var(--muted); margin-bottom:14px;}
+  .push ul{margin:0 0 18px 20px; font-size:15px;}
+  /* フッター */
+  footer{background:#243024; color:#e8e6da; padding:36px 0; font-size:14px;}
+  footer .co{font-weight:800; font-size:16px; margin-bottom:6px;}
+  footer p{opacity:.85;}
+  footer a{color:var(--yellow);}
+  @media (max-width:720px){
+    .biz{grid-template-columns:1fr;}
+    .hero h1{font-size:27px;}
+    nav.main a.hideS{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    html.js .rise, html.js [data-reveal]{opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><img class="brand-logo" src="assets/giorno-logo-anim.gif" alt="合同会社Giorno"></div>
+    <nav class="main">
+      <a class="hideS" href="#business">事業紹介</a>
+      <a class="hideS" href="company/">会社概要</a>
+      <a class="cta-btn" href="#contact">相談する</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <h1 class="rise d1">小さなお店と現場の<span class="hl">「困った」</span>を、<br>仕組みで解決する。</h1>
+    <p class="rise d2">合同会社Giornoは、飲食・コンサルティング・AI開発・AIエージェント導入の4つの事業を行う会社です。作って終わりではなく、現場で使い続けられる形に落とし込むこと——自社カフェの営業と、長年のシステムコンサルティングの両方で培った、その「定着させる力」が私たちの仕事です。</p>
+    <div class="cta-row rise d3">
+      <a class="cta-btn yellow" href="tencho-daiko/">店長代理を見る</a>
+      <a class="cta-btn" href="#business" style="background:rgba(255,255,255,.15); border:1px solid #fff;">事業紹介</a>
+    </div>
+  </div>
+</div>
+
+<section id="business">
+  <div class="wrap">
+    <h2>事業紹介</h2>
+    <p class="sec-lead">4つの事業は、「現場の仕組みづくり」という1つの軸でつながっています。</p>
+    <div class="biz">
+      <div class="biz-card" data-reveal>
+        <div class="icon">☕</div>
+        <div class="kind">飲食事業</div>
+        <h3>三ツ目珈琲</h3>
+        <p>町田市の自社カフェの運営。店長代理をはじめ、自社で作った仕組みを毎日の営業で使い、現場の声で改善し続けています。開発と運用が同じ場所にあることが、仕組みの実用性を担保しています。</p>
+        <p class="more"><a href="https://mitsumecoffee.jp/" target="_blank" rel="noopener">三ツ目珈琲のサイト →</a></p>
+      </div>
+      <div class="biz-card" data-reveal>
+        <div class="icon">🧭</div>
+        <div class="kind">コンサル事業</div>
+        <h3>システムコンサルティング</h3>
+        <p>業務システムの導入・改善を、要件定義から運用の定着まで支援します。販売・在庫・会計まわりの業務システムや、kintoneをはじめとするクラウドツールの活用など。現場に入り、実際に使う人の目線で「使い続けられる形」に落とし込みます。</p>
+      </div>
+      <div class="biz-card" data-reveal>
+        <div class="icon">🤖</div>
+        <div class="kind">AI開発事業</div>
+        <h3>店長代理（開発・サービス提供）</h3>
+        <p>LINEでできるシフト提出から、AIを利用したシフト案の作成、確定、照会機能をメインに、タイムカード、壊れ物報告などの機能をセットにした店舗向けパッケージ「店長代理」を開発し、サービスとして提供します。Googleアカウントをベースにした仕組みで、データはお店自身のアカウントに残る「データを残さないSaaS」です。</p>
+        <p class="more"><a href="tencho-daiko/">店長代理の詳細 →</a></p>
+      </div>
+      <div class="biz-card" data-reveal>
+        <div class="icon">📦</div>
+        <div class="kind">AIエージェント導入事業</div>
+        <h3>AIエージェント導入・システム構築</h3>
+        <p>AIエージェントを導入し、プロンプト提供により店長代理などの仕組みを、御社の環境で構築できるようにします。</p>
+        <p class="more"><a href="tencho-daiko/#delivery">提供形態について →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;">
+  <div class="wrap">
+    <h2>店長代理について</h2>
+    <p class="sec-lead">当社自身がカフェの現場で毎日回している仕組みを、そのままお店仕様で設置します。</p>
+    <div class="push" data-reveal>
+      <h3>スタッフの連絡は、LINEひとつで。</h3>
+      <p>スタッフは新しいアプリ不要。店長の確認作業は管理ポータルひとつに集約されます。</p>
+      <ul>
+        <li>シフト提出・AIシフト案作成・シフト照会・壊れ物報告・タイムカード・衛生チェックの6サービス＋管理ポータル（サービスはどんどん追加されます）</li>
+        <li>Googleアカウントをベースにした仕組みで、データはお店自身のアカウントに保存され、当社側には残りません</li>
+      </ul>
+      <a class="cta-btn" href="tencho-daiko/">できること・導入の流れを見る</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="co">合同会社Giorno</div>
+    <p>お問い合わせ：<a href="mailto:info@giorno.co.jp">info@giorno.co.jp</a><br>
+    店長代理の導入相談、システムコンサルティングのご相談は、メールでお気軽にどうぞ。</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('[data-reveal]');
+    if(!('IntersectionObserver' in window)){ els.forEach(function(e){ e.classList.add('revealed'); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('revealed'); io.unobserve(en.target); } });
+    }, {threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  })();
+</script>
+
+</body>
+</html>
