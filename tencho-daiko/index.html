@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>店長代理 | 合同会社Giorno</title>
+<meta name="description" content="シフト提出・シフト照会・壊れ物報告・タイムカードを、いつものLINEで。スタッフは新しいアプリ不要。データは自店のGoogleアカウントに残ります。">
+<style>
+  :root{
+    --green:#0A5A0B; --yellow:#FFED00; --olive:#836312;
+    --ink:#243024; --muted:#5d665d; --line:#e3e0d2; --bg:#f7f4e9; --card:#fff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); line-height:1.75;}
+  a{color:var(--green);}
+  .wrap{max-width:960px; margin:0 auto; padding:0 18px;}
+  header.site{background:#fff; border-bottom:1px solid var(--line);}
+  header.site .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:12px; padding-bottom:12px;}
+  .brand{font-weight:800; font-size:18px; color:var(--green); letter-spacing:.04em;}
+  .brand small{display:block; font-size:11px; color:var(--muted); font-weight:600; letter-spacing:.14em;}
+  .cta-btn{display:inline-block; background:var(--green); color:#fff; text-decoration:none; font-weight:700; padding:10px 20px; border-radius:999px; font-size:14px;}
+  .cta-btn.yellow{background:var(--yellow); color:var(--ink);}
+  /* ヒーロー */
+  .hero{background:linear-gradient(160deg,#0A5A0B 0%,#0d6d0e 70%,#836312 130%); color:#fff; padding:56px 0 64px;}
+  .hero h1{font-size:34px; line-height:1.4; font-weight:800; margin-bottom:14px;}
+  .hero h1 .hl{background:linear-gradient(transparent 62%, rgba(255,237,0,.85) 62%); padding:0 2px;}
+  .hero p{font-size:16px; opacity:.95; max-width:640px;}
+  .hero .cta-row{margin-top:26px; display:flex; gap:12px; flex-wrap:wrap;}
+  .hero .note{margin-top:14px; font-size:13px; opacity:.85;}
+  /* セクション共通 */
+  section{padding:52px 0;}
+  h2{font-size:24px; font-weight:800; color:var(--green); margin-bottom:8px;}
+  .sec-lead{color:var(--muted); margin-bottom:26px; font-size:15px;}
+  /* アプリカード */
+  .apps{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  .app-card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 18px;}
+  .app-card .icon{font-size:30px; margin-bottom:8px;}
+  .app-card h3{font-size:18px; margin-bottom:8px;}
+  .app-card p{font-size:14px; color:var(--muted);}
+  .app-card ul{margin:10px 0 0 18px; font-size:14px;}
+  /* 特徴 */
+  .feats{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  .feat{background:var(--card); border-left:6px solid var(--green); border-radius:10px; padding:18px;}
+  .feat h3{font-size:16px; margin-bottom:6px;}
+  .feat p{font-size:14px; color:var(--muted);}
+  /* 料金 */
+  .price-box{background:var(--card); border:2px solid var(--green); border-radius:16px; padding:26px 22px;}
+  .price-row{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:12px 0; border-bottom:1px dashed var(--line); flex-wrap:wrap;}
+  .price-row:last-child{border-bottom:none;}
+  .price-row .name{font-weight:700;}
+  .price-row .name small{display:block; font-weight:400; color:var(--muted); font-size:13px;}
+  .price-row .amount{font-size:22px; font-weight:800; color:var(--green); white-space:nowrap;}
+  .price-row .amount small{font-size:13px; font-weight:600; color:var(--muted);}
+  .monitor{background:#fffbe0; border:1px solid var(--yellow); border-radius:10px; padding:12px 16px; margin-top:16px; font-size:14px;}
+  /* 流れ */
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .step{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 14px; text-align:center;}
+  .step .num{display:inline-block; background:var(--green); color:#fff; width:30px; height:30px; line-height:30px; border-radius:50%; font-weight:800; margin-bottom:8px;}
+  .step h3{font-size:15px; margin-bottom:6px;}
+  .step p{font-size:13px; color:var(--muted);}
+  /* FAQ */
+  details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px;}
+  summary{font-weight:700; cursor:pointer;}
+  details p{font-size:14px; color:var(--muted); margin-top:8px;}
+  /* フッター */
+  footer{background:#243024; color:#e8e6da; padding:36px 0; font-size:14px;}
+  footer .co{font-weight:800; font-size:16px; margin-bottom:6px;}
+  footer p{opacity:.85;}
+  @media (max-width:720px){
+    .apps,.feats,.steps{grid-template-columns:1fr;}
+    .hero h1{font-size:27px;}
+    .price-row .amount{font-size:19px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">店長代理<small>GIORNO LLC</small></div>
+    <a href="../" style="font-size:14px; font-weight:600; color:#243024; text-decoration:none; margin-right:14px;">Giornoトップ</a><a class="cta-btn" href="#contact">相談する</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>スタッフとの報連相は、<span class="hl">LINEひとつ</span>で。<br>シフトも、報告も、出退勤も、店長代理に。</h1>
+    <p>シフト提出・シフト照会・壊れ物報告・出退勤タイムカードを、スタッフが毎日使っているLINEの中だけで完結させる仕組みです。新しいアプリのインストールも、ID・パスワードの管理もいりません。店長の側には管理ポータルがあり、提出されたシフト希望を基にAIがシフト案を作成するので、調整して確定するだけです。また、従業員・期間・店舗の管理までこのひとつで回せます。</p>
+    <div class="cta-row">
+      <a class="cta-btn yellow" href="#contact">相談する</a>
+      <a class="cta-btn" href="#apps" style="background:rgba(255,255,255,.15); border:1px solid #fff;">できること</a>
+    </div>
+    <p class="note">※ 実際に当社のカフェ「三ツ目珈琲」で毎日運用している仕組みを、そのままお店仕様で設置します。</p>
+  </div>
+</div>
+
+<section id="apps">
+  <div class="wrap">
+    <h2>6つのサービスと管理ポータル</h2>
+    <p class="sec-lead">グループLINEのピン留めメッセージから、ポータル画面経由でいつでも開けます。サービスはどんどん追加されます。</p>
+    <div class="apps">
+      <div class="app-card">
+        <div class="icon">🗓️</div>
+        <h3>シフト提出</h3>
+        <p>来月の勤務可能日時を、スマホからボタン感覚で提出。</p>
+        <ul>
+          <li>「全部OK」「早番OK」などのプリセット</li>
+          <li>締切まで何度でも修正OK</li>
+          <li>集計表（日付×スタッフ）は自動作成</li>
+          <li>系列複数店舗対応</li>
+        </ul>
+      </div>
+      <div class="app-card">
+        <div class="icon">🤖</div>
+        <h3>AIシフト案作成</h3>
+        <p>提出されたシフト希望を基に、AIがシフト案を作成します。</p>
+        <ul>
+          <li>出勤可・休み・未定を踏まえた案づくり</li>
+          <li>店長は案を確認・調整して確定するだけ</li>
+          <li>シフトの組み方を覚えて、どんどん賢くなります</li>
+          <li>人が足りない日は、未定のスタッフから代打候補を提示</li>
+        </ul>
+      </div>
+      <div class="app-card">
+        <div class="icon">👀</div>
+        <h3>シフト照会</h3>
+        <p>決まったシフトを、全体表でそのまま確認。</p>
+        <ul>
+          <li>日付×スタッフの全体表を表示</li>
+          <li>「自分だけ表示」で自分の列だけに</li>
+          <li>カレンダーへの一括追加つき</li>
+          <li>系列複数店舗対応</li>
+        </ul>
+      </div>
+      <div class="app-card">
+        <div class="icon">🔧</div>
+        <h3>壊れ物報告</h3>
+        <p>割れた・壊れたを、その場で写真付きで報告。</p>
+        <ul>
+          <li>カテゴリと緊急度を選ぶだけ</li>
+          <li>写真添付OK、その場で完了</li>
+          <li>店長にはメールで即通知</li>
+        </ul>
+      </div>
+      <div class="app-card">
+        <div class="icon">⏰</div>
+        <h3>タイムカード</h3>
+        <p>出社・退社は大きなボタン。GPSで店舗の近くでだけ押せる設定ができます。</p>
+        <ul>
+          <li>休憩時間、休暇種別（年休・半休・忌引・欠勤）も入力可能</li>
+          <li>月別一覧と勤務時間の集計つき</li>
+          <li>締日で区切って管理、未退社の日は警告表示</li>
+        </ul>
+      </div>
+      <div class="app-card">
+        <div class="icon">🧼</div>
+        <h3>衛生チェック</h3>
+        <p>HACCPの考え方を取り入れた、毎日の衛生管理。</p>
+        <ul>
+          <li>衛生管理の項目を○×でチェック、冷蔵庫・冷凍庫の温度も記録</li>
+          <li>衛生管理計画を保管して、いつでも確認できる</li>
+          <li>月の一覧で記録を振り返り、未チェックの日は店長にメール通知</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;">
+  <div class="wrap">
+    <h2>選ばれる理由</h2>
+    <p class="sec-lead">大手の月額サービスとは、考え方が違います。</p>
+    <div class="feats">
+      <div class="feat">
+        <h3>スタッフは新しいアプリ不要</h3>
+        <p>いつものLINEから開くだけ。若いスタッフにも年配のスタッフにも、覚えることが増えません。</p>
+      </div>
+      <div class="feat">
+        <h3>店長の仕事は管理ポータルに集約</h3>
+        <p>従業員マスター、提出期間の管理、店舗管理、タイムカード照会、壊れ物報告の一覧まで。店長の日々の確認はここひとつで済みます。</p>
+      </div>
+      <div class="feat">
+        <h3>小規模店の現場に合わせた設計</h3>
+        <p>スタッフ数名〜十数名のお店を想定しています。大きなチェーン向けの過剰な機能は入れず、毎日の操作で迷わないことを優先しました。</p>
+      </div>
+      <div class="feat">
+        <h3>作った本人が、自分の店で使っている</h3>
+        <p>机上の製品ではなく、カフェの現場で毎日回している仕組みです。困りごとは現場目線で相談できます。</p>
+      </div>
+      <div class="feat">
+        <h3>データを残さない仕組み</h3>
+        <p>Googleアカウントをベースにした仕組みで、記録はお店自身のアカウントに保存され、当社側には残りません。実データは店のアカウントの中で完結するので、サービスの終了や値上げに振り回されることもありません。</p>
+      </div>
+      <div class="feat">
+        <h3>導入から運用まで伴走</h3>
+        <p>設置・初期設定・スタッフへの説明までこちらで対応します。使い始めてからも、現場の困りごとはそのまま相談できます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="delivery" style="background:#fff;">
+  <div class="wrap">
+    <h2>提供形態</h2>
+    <p class="sec-lead">お店の運用スタイルに合わせて、2つの形から選べます。料金は店舗の規模・内容により異なるため、ヒアリングのうえ個別にご案内します。</p>
+    <div class="feats">
+      <div class="feat">
+        <h3>サービス提供（AI開発事業）</h3>
+        <p>当社が開発・運用する店長代理を、サービスとしてご利用いただく形です。Googleアカウントをベースにした仕組みで、データはお店自身のアカウントに保存され、当社側には残りません。仕組みのバージョンアップや、LINE・Googleの仕様変更への対応は当社側で行います。</p>
+      </div>
+      <div class="feat">
+        <h3>売り切り導入（AIエージェント導入事業）</h3>
+        <p>店長代理などの仕組みを、お店自身の環境（Googleアカウント等）に設置して納品する形です。自社で運用・管理したいお店向けです。設置・初期設定・スタッフ説明まで伴走し、納品後の変更はスポット対応でご相談いただけます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;">
+  <div class="wrap">
+    <h2>導入の流れ</h2>
+    <p class="sec-lead">お店のGoogleアカウント（ない場合は新規取得）とLINEを使うので、特別な機器はいりません。</p>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>ヒアリング</h3><p>スタッフ人数、シフトの締切ルール、定休日などをお聞きします</p></div>
+      <div class="step"><span class="num">2</span><h3>設置・初期設定</h3><p>お店のアカウントにシステムを設置し、ロゴや色を合わせます</p></div>
+      <div class="step"><span class="num">3</span><h3>スタッフ説明</h3><p>グループLINEへの案内文もこちらで用意します</p></div>
+      <div class="step"><span class="num">4</span><h3>運用開始</h3><p>あとは毎月のシフト集めから。困りごとはそのままご相談ください</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>よくある質問</h2>
+    <details>
+      <summary>スタッフ全員がスマホを持っている必要がありますか？</summary>
+      <p>LINEが使えるスマホがあれば大丈夫です。専用アプリのインストールは不要です。</p>
+    </details>
+    <details>
+      <summary>データはどこに保存されますか？</summary>
+      <p>Googleアカウントをベースにした仕組みで、お店自身のアカウント（スプレッドシート）に保存されます。当社がデータをお預かりすることはありません。</p>
+    </details>
+    <details>
+      <summary>導入したあと、ずっと使い続けられますか？</summary>
+      <p>提供形態によって違います。</p>
+      <p><strong>サービス提供の場合</strong>：サービス提供期間中は、運用・保守も含めて当社が対応します。LINEやGoogleの仕様変更への対応も当社側で行います。なお、記録はお店のGoogleアカウントの中に保存されるので、サービスが終了してもデータはお店に残ります。</p>
+      <p><strong>売り切り導入の場合</strong>：納品した仕組みはお店の環境の中で動き続けます。仕様変更などで対応が必要になったときは、スポット対応でご相談いただけます。</p>
+    </details>
+    <details>
+      <summary>衛生チェックやAIのシフト作成も使えますか？</summary>
+      <p>AIによるシフト案の作成は、店長代理の中心機能のひとつです。衛生チェック（毎日の衛生管理と衛生管理計画の保管）もパッケージに含まれます。導入時点の提供範囲は、ご契約前に明確にします。</p>
+    </details>
+    <details>
+      <summary>うちの業種でも使えますか？</summary>
+      <p>カフェ・飲食店をはじめ、シフト制の小規模店舗（美容室、小売、教室など）でご利用いただけます。まずはご相談ください。</p>
+    </details>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="co">合同会社Giorno</div>
+    <p>お問い合わせ：<a href="mailto:info@giorno.co.jp" style="color:#FFED00;">info@giorno.co.jp</a><br>
+    運営店舗：三ツ目珈琲（町田市）— この仕組みを実際に使っているカフェです。</p>
+  </div>
+</footer>
+
+</body>
+</html>
