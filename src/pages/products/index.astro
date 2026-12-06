@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { products } from '../../data/products';
+import { breadcrumb } from '../../data/ld';
+
+const title = 'プロダクト';
+const description =
+  '合同会社Giornoのプロダクト一覧。自社カフェで毎日使っている仕組みを、お店や現場に提供しています。LINEだけでスタッフ業務を回す「店長代理!」ほか。';
+---
+
+<Base title={title} description={description} path="/products/" jsonLd={[breadcrumb([{ name: 'プロダクト', path: '/products/' }])]}>
+  <PageHead eyebrow="プロダクト" title="自分たちの現場で作り、使っている仕組み。" lead="まず自社のカフェで毎日使い、現場の声で直したものを、ほかのお店や現場に届けています。どれも、スタッフが覚えることを増やさず、記録はお客さま自身のアカウントに残る設計です。" />
+
+  <section class="sec">
+    <div class="container">
+      <div class="prods">
+        {products.map((p, i) => (
+          <div data-reveal data-reveal-delay={String(i % 3)}><ProductCard product={p} featured={true} /></div>
+        ))}
+        <div class="coming" data-reveal data-reveal-delay="1">
+          <span class="coming__ic" aria-hidden="true">＋</span>
+          <p class="coming__t">次のプロダクトを準備中</p>
+          <p class="coming__d">お店や現場の「困った」から生まれた仕組みを、順次公開していきます。「こんなものがほしい」というご相談も歓迎です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="「こんな仕組みがほしい」も、ご相談ください。" text="すでにあるプロダクトの導入はもちろん、お店や現場の困りごとに合わせた仕組みづくりも承ります。" />
+</Base>
+
+<style>
+  .sec { padding: clamp(48px, 6vw, 80px) 0; }
+  .prods { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .coming { background: var(--c-butter); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px;
+    border: 1.5px dashed #eadf9f; border-radius: var(--radius-xl); padding: 36px 22px; color: var(--c-muted); }
+  .coming__ic { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #fff; font-size: 22px; font-weight: 800; color: var(--c-green); }
+  .coming__t { font-family: var(--font-round); font-weight: 700; color: var(--c-ink-2); margin-top: 6px; }
+  .coming__d { font-size: 14px; max-width: 480px; }
+</style>

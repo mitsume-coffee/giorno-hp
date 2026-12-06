@@ -1,0 +1,23 @@
+---
+interface Props { eyebrow: string; title: string; lead?: string; }
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<div class="phead">
+  <span class="phead__deco phead__deco--a" aria-hidden="true"></span>
+  <span class="phead__deco phead__deco--b" aria-hidden="true"></span>
+  <div class="container phead__in">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="phead__h">{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+</div>
+
+<style>
+  .phead { position: relative; overflow: hidden; padding: clamp(56px, 7vw, 88px) 0 clamp(48px, 6vw, 72px); background: var(--g-fresh); }
+  .phead__deco { position: absolute; border-radius: 50%; pointer-events: none; }
+  .phead__deco--a { width: 420px; height: 420px; right: -120px; top: -200px; background: radial-gradient(circle, rgba(255, 237, 0, 0.32) 0%, rgba(255, 237, 0, 0) 70%); }
+  .phead__deco--b { width: 300px; height: 300px; right: 18%; bottom: -220px; background: radial-gradient(circle, rgba(10, 107, 30, 0.14) 0%, rgba(10, 107, 30, 0) 70%); }
+  .phead__in { position: relative; }
+  .phead__h { font-size: clamp(28px, 4vw, 42px); margin-top: 14px; }
+</style>
