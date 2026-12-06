@@ -1,0 +1,57 @@
+---
+import type { Product } from '../data/products';
+import PhoneShot from './PhoneShot.astro';
+interface Props { product: Product; featured?: boolean }
+const { product: p, featured = false } = Astro.props;
+const Tag = p.href ? 'a' : 'div';
+---
+
+<Tag href={p.href} class:list={['pc', { 'pc--featured': featured, 'pc--coming': p.status === 'coming' }]}>
+  <div class="pc__vis">
+    <span class="pc__deco" aria-hidden="true"></span>
+    {featured && p.shots && (
+      <div class="pc__shots">
+        {p.shots.slice(0, 2).map((s) => <PhoneShot src={s.src} alt={s.alt} />)}
+      </div>
+    )}
+    {p.icon ? <img src={p.icon} alt="" width="72" height="72" class="pc__icon" loading="lazy" /> : null}
+  </div>
+  <div class="pc__body">
+    <span class="pc__status">{p.status === 'available' ? '提供中' : '準備中'}</span>
+    <h3 class="pc__name">{p.name}{p.nameEn && <small>{p.nameEn}</small>}</h3>
+    <p class="pc__tag">{p.tagline}</p>
+    <p class="pc__desc">{p.description}</p>
+    <p class="pc__aud"><strong>こんなお店に:</strong> {p.audience}</p>
+    <ul class="pc__feats">{p.features.map((f) => <li>{f}</li>)}</ul>
+    {p.href && <span class="pc__more">詳しく見る <span class="arrow">→</span></span>}
+  </div>
+</Tag>
+
+<style>
+  .pc { display: grid; grid-template-columns: 1fr; gap: 18px; background: #fff; border: 1px solid var(--c-line); border-radius: var(--radius-xl);
+    padding: 22px; text-decoration: none; color: var(--c-ink); transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease); position: relative; }
+  a.pc:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); color: var(--c-ink); }
+  .pc--featured { grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 4vw, 48px); padding: clamp(16px, 2vw, 22px); align-items: center; }
+  .pc--coming { background: var(--c-sand); border-style: dashed; }
+  .pc__vis { position: relative; }
+  .pc--featured .pc__vis { overflow: hidden; border-radius: calc(var(--radius-xl) - 10px); background: var(--g-green); padding: 36px 28px 0; min-height: 320px; }
+  .pc__deco { display: none; }
+  .pc--featured .pc__deco { display: block; position: absolute; width: 300px; height: 300px; right: -80px; top: -110px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 237, 0, 0.4) 0%, rgba(255, 237, 0, 0) 70%); }
+  .pc__shots { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 360px; margin: 0 auto -60px; }
+  .pc__shots :global(.phone:nth-child(2)) { transform: translateY(28px); }
+  .pc__icon { width: 72px; height: 72px; border-radius: 18px; }
+  .pc--featured .pc__icon { position: absolute; z-index: 3; left: 18px; top: 18px; width: 64px; height: 64px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15); }
+  .pc__body { padding: 8px 8px 8px 0; }
+  .pc__status { display: inline-block; font-family: var(--font-round); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--c-green-deep); background: var(--c-green-soft); padding: 3px 12px; border-radius: 999px; }
+  .pc--coming .pc__status { color: var(--c-muted); background: #fff; }
+  .pc__name { font-size: clamp(24px, 2.8vw, 30px); margin-top: 12px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .pc__name small { font-family: var(--font-en); font-size: 12px; letter-spacing: 0.16em; color: var(--c-muted); font-weight: 700; }
+  .pc__tag { margin-top: 6px; font-family: var(--font-round); font-weight: 700; color: var(--c-wine); }
+  .pc__desc { margin-top: 10px; font-size: 15px; color: var(--c-ink-2); }
+  .pc__aud { margin-top: 10px; font-size: 14px; color: var(--c-ink-2); }
+  .pc__feats { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pc__feats li { font-size: 13px; font-weight: 500; background: var(--c-mint); border-radius: 999px; padding: 4px 12px; color: var(--c-green-deep); }
+  .pc__more { display: inline-flex; gap: 6px; margin-top: 18px; font-family: var(--font-round); font-weight: 700; color: var(--c-green); }
+  @media (max-width: 760px) { .pc--featured { grid-template-columns: 1fr; } .pc__body { padding: 4px 6px 10px; } }
+</style>

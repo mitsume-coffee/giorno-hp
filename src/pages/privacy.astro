@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+import { breadcrumb } from '../data/ld';
+
+const title = 'プライバシーポリシー';
+const description = `${site.name}のプライバシーポリシー。個人情報の取得、利用目的、第三者提供、安全管理、開示等の請求について定めています。`;
+---
+
+<Base title={title} description={description} path="/privacy/" jsonLd={[breadcrumb([{ name: 'プライバシーポリシー', path: '/privacy/' }])]}>
+  <PageHead eyebrow="Privacy Policy" title="プライバシーポリシー" />
+  <section class="sec">
+    <div class="container container--text doc">
+      <p>{site.name}（以下「当社」といいます）は、当社の事業活動において取り扱う個人情報について、以下のとおりプライバシーポリシーを定め、適切に保護・管理します。なお、各サービスにおける個人情報の取り扱いの詳細は、各サービスの利用規約等で別途定めます。</p>
+
+      <h2>1. 取得する情報</h2>
+      <p>当社は、次の情報を取得することがあります。</p>
+      <ul>
+        <li>お問い合わせの際にご提供いただく氏名、メールアドレス、電話番号、お問い合わせ内容</li>
+        <li>当社の事業（飲食、コンサルティング、システム・AI サービスの提供等）にあたり、お取引先およびサービスの利用者からご提供いただく情報、ならびに取り扱いを委託される情報</li>
+        <li>当ウェブサイトの閲覧に伴って自動的に取得されるアクセス情報</li>
+      </ul>
+
+      <h2>2. 利用目的</h2>
+      <p>取得した情報は、次の目的の範囲内で利用します。</p>
+      <ul>
+        <li>お問い合わせへの対応のため</li>
+        <li>当社サービスの提供、導入支援、保守・運用のため</li>
+        <li>コンサルティング業務の遂行のため</li>
+        <li>契約の履行、請求、重要なお知らせの連絡のため</li>
+        <li>サービスの改善および新サービスの開発のため</li>
+      </ul>
+
+      <h2>3. 第三者提供</h2>
+      <p>当社は、法令に基づく場合を除き、ご本人の同意なく個人情報を第三者に提供しません。</p>
+
+      <h2>4. 外部サービスの利用・委託</h2>
+      <p>当社は、利用目的の達成に必要な範囲で、外部サービスを利用し、または個人情報の取り扱いを外部に委託することがあります。委託する場合は、委託先を適切に監督します。</p>
+
+      <h2>5. 安全管理</h2>
+      <p>当社は、個人情報の漏えい、滅失、毀損の防止その他の安全管理のために、必要かつ適切な措置を講じます。</p>
+
+      <h2>6. 開示・訂正・利用停止等の請求</h2>
+      <p>ご本人から、ご自身の個人情報の開示、訂正、追加、削除、利用停止等のご請求があった場合は、ご本人であることを確認のうえ、法令に従い適切に対応します。下記のお問い合わせ窓口までご連絡ください。</p>
+
+      <h2>7. 本ポリシーの改定</h2>
+      <p>当社は、必要に応じて本ポリシーを改定することがあります。改定した場合は、本ページにて公表します。</p>
+
+      <h2>8. 事業者情報・お問い合わせ窓口</h2>
+      <p>{site.name}<br />代表社員　{site.representative}<br />所在地　{site.address.full}<br />お問い合わせ：<a href={`mailto:${site.email}`}>{site.email}</a></p>
+
+      <p class="date">制定日：2026年12月2日<br />最終更新：2026年12月6日</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sec { padding: clamp(40px, 6vw, 72px) 0; }
+  .doc { background: #fff; border: 1px solid var(--c-line); border-radius: var(--radius-lg); padding: clamp(22px, 4vw, 40px); }
+  .doc h2 { font-size: 18px; color: var(--c-green-deep); margin-top: 30px; padding-bottom: 6px; border-bottom: 2px solid var(--c-green-soft); }
+  .doc p, .doc ul { margin-top: 10px; color: var(--c-ink-2); }
+  .doc ul { padding-left: 1.3em; display: grid; gap: 4px; }
+  .date { margin-top: 30px; font-size: 13.5px; color: var(--c-muted); text-align: right; }
+</style>

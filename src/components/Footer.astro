@@ -1,0 +1,42 @@
+---
+import { nav, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="ftr">
+  <div class="container ftr__in">
+    <div class="ftr__co">
+      <img src="/assets/giorno-logo-white.svg" alt="" width="150" height="51" class="ftr__logo" />
+      <p class="ftr__name">{site.name}</p>
+      <p class="ftr__addr">{site.address.full}</p>
+      <p class="ftr__mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <nav class="ftr__nav" aria-label="フッター">
+      <ul>
+        <li><a href="/">トップ</a></li>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/soudan/">ご相談フォーム</a></li>
+        <li><a href="/privacy/">プライバシーポリシー</a></li>
+      </ul>
+      <p class="ftr__cafe">
+        運営店舗: <a href={site.cafe.url} target="_blank" rel="noopener">{site.cafe.name}（{site.cafe.area}）</a>
+      </p>
+    </nav>
+  </div>
+  <div class="container ftr__copy">© 2013–{year} {site.nameEn}</div>
+</footer>
+
+<style>
+  .ftr { background: linear-gradient(160deg, #07501a 0%, #063f15 100%); color: rgba(255,255,255,0.82); margin-top: 0; padding: 56px 0 28px; font-size: 14px; }
+  .ftr a { color: #f3f0e6; text-decoration: none; }
+  .ftr a:hover { color: var(--c-yellow); }
+  .ftr__nav a { font-family: var(--font-round); font-weight: 500; }
+  .ftr__in { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; }
+  .ftr__logo { width: 150px; height: auto; margin-bottom: 16px; }
+  .ftr__name { font-family: var(--font-round); font-weight: 700; color: #fff; font-size: 16px; }
+  .ftr__addr, .ftr__mail { margin-top: 4px; }
+  .ftr__nav ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .ftr__cafe { margin-top: 18px; color: rgba(255,255,255,0.7); }
+  .ftr__copy { margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.14); font-family: var(--font-en); font-size: 12.5px; color: rgba(255,255,255,0.6); letter-spacing: 0.04em; }
+  @media (max-width: 720px) { .ftr__in { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,328 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import PhoneShot from '../components/PhoneShot.astro';
+import { Image } from 'astro:assets';
+import imgCounter from '../assets/photos/cafe-counter.jpg';
+import imgPour from '../assets/photos/latte-pour.jpg';
+import imgLatte from '../assets/photos/latte-heart.jpg';
+import imgTerrace from '../assets/photos/terrace.jpg';
+import shotPortal from '../assets/app/portal.jpg';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { products } from '../data/products';
+import { faqPage } from '../data/ld';
+
+const title = '合同会社Giorno | 小さなお店と現場の「困った」を、仕組みで解決する';
+const description =
+  '合同会社Giorno（東京都町田市）は、自社カフェ「三ツ目珈琲」を営みながら、お店と現場で使い続けられる仕組みを作る会社です。LINEだけでスタッフ業務を回す「店長代理!」の開発・提供、システム開発・ERP導入・AI導入のコンサルティング、AIエージェントの導入を行っています。';
+
+const values = [
+  {
+    n: '01', icon: 'phone', tone: '',
+    t: '覚えることが、増えません',
+    d: 'スタッフはいつもの LINE から開くだけ。専用アプリのダウンロードも、ID・パスワードの管理もいりません。パソコンが苦手な方でも、その日から使えます。',
+  },
+  {
+    n: '02', icon: 'coffee', tone: 'ic--sun',
+    t: '自分たちの店で、毎日使っています',
+    d: '作った仕組みは、まず自社カフェ「三ツ目珈琲」の営業で使います。忙しい時間帯でも迷わないか、スタッフが続けられるか。現場で確かめたものだけをお届けします。',
+  },
+  {
+    n: '03', icon: 'heart', tone: 'ic--wine',
+    t: 'システム開発歴30年の飲食店オーナーが、親切にサポート',
+    d: '長年システム開発に携わってきた私たち自身が、飲食店のオーナーです。設置から初期設定、スタッフへの説明、使い始めてからの困りごとまで、専門用語を使わずにお手伝いします。',
+  },
+];
+
+const steps = [
+  { t: 'ご相談', d: '困っていることを、ざっくりで構いませんのでお聞かせください。フォームかメールで。' },
+  { t: 'ヒアリング', d: 'お店や現場の状況を 30 分ほどお聞きします。オンラインでも店頭でも。' },
+  { t: 'ご提案', d: 'プロダクトで解決できるか、仕組みづくりが必要かを整理し、内容と費用を書面でご案内します。' },
+  { t: '設置・伴走', d: '設置・初期設定・スタッフへの説明まで対応し、使い始めてからの困りごともそのまま相談できます。' },
+];
+
+const faqs = [
+  { q: 'どんなお店・会社が相談できますか？', a: 'スタッフ数名〜十数名の飲食店、美容室、小売、教室など、小さなお店や現場が中心です。システム開発や業務システムのご相談は、業種・規模を問わずお受けしています。' },
+  { q: 'パソコンやシステムに詳しくなくても大丈夫ですか？', a: 'はい。設置・初期設定・スタッフへの説明まで当社が行います。日々の操作は、スマホの LINE か、ブラウザで開く管理画面だけです。' },
+  { q: '相談だけでも費用はかかりますか？', a: '最初のご相談とヒアリングは無料です。ご提案の内容と費用は、進める前に書面で明確にします。' },
+];
+---
+
+<Base title={title} description={description} path="/" jsonLd={[faqPage(faqs)]}>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-h">
+    <span class="hero__blob hero__blob--a" aria-hidden="true"></span>
+    <span class="hero__blob hero__blob--b" aria-hidden="true"></span>
+    <div class="container hero__in">
+      <div class="hero__txt">
+        <p class="eyebrow">東京都町田市のカフェから</p>
+        <h1 id="hero-h" class="hero__h">小さなお店と現場の<br /><span class="hl">「困った」</span>を、<br />仕組みで解決する。</h1>
+        <p class="hero__lead">
+          東京都町田市でカフェを営みながら、現場で使い続けられる仕組みを作っている会社です。
+          作って終わりではなく、毎日の営業で回る形に落とし込むこと。それが私たちの仕事です。
+        </p>
+        <div class="hero__cta">
+          <Button href="/soudan/" variant="primary" size="lg">相談する（無料） <span class="arrow">→</span></Button>
+          <Button href="#products" variant="ghost" size="lg">プロダクトを見る</Button>
+        </div>
+      </div>
+      <div class="hero__vis">
+        <div class="hero__photo photo">
+          <Image src={imgCounter} alt="三ツ目珈琲のカウンター" widths={[512]} sizes="(max-width: 960px) 90vw, 480px" loading="eager" />
+        </div>
+        <div class="hero__pour photo">
+          <Image src={imgPour} alt="ラテアートを描いているところ" widths={[512]} sizes="200px" loading="eager" />
+        </div>
+        <div class="hero__phone"><PhoneShot src={shotPortal} alt="店長代理! スタッフ用メニューの画面" eager /></div>
+        <img class="hero__owl" src="/assets/tencho-daiko-icon.png" alt="" width="84" height="84" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS（概要のみ。詳細は各プロダクトのページへ） -->
+  <section class="prodsec" id="products" aria-labelledby="prod-h">
+    <div class="container">
+      <div class="prod-head">
+        <div>
+          <p class="eyebrow">プロダクト</p>
+          <h2 id="prod-h" class="h2 h2--sm">現場から生まれたプロダクト</h2>
+        </div>
+        <a class="prod-head__all" href="/products/">一覧を見る <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="prods">
+        {products.map((p, i) => (
+          <a class="prod" href={p.href} data-reveal data-reveal-delay={String(i % 3)}>
+            {p.icon && <img class="prod__icon" src={p.icon} alt="" width="64" height="64" loading="lazy" />}
+            <div class="prod__body">
+              <h3 class="prod__name">{p.name}</h3>
+              <p class="prod__sum">{p.summary}</p>
+            </div>
+            <span class="prod__more" aria-hidden="true"><Icon name="arrow" size={18} /></span>
+            <span class="sr-only">{p.name}の詳細を見る</span>
+          </a>
+        ))}
+        <div class="prod prod--other" data-reveal data-reveal-delay="1">
+          <span class="prod__other">他</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="sec sec--fresh" aria-labelledby="val-h">
+    <div class="container">
+      <div class="center">
+        <p class="eyebrow">選ばれる理由</p>
+        <h2 id="val-h" class="h2">システムに詳しくなくても、<br class="br-pc" />安心して任せられる理由。</h2>
+      </div>
+      <div class="vals">
+        {values.map((v, i) => (
+          <div class="val" data-reveal data-reveal-delay={String(i)}>
+            <div class="val__top">
+              <span class:list={['ic', v.tone]}><Icon name={v.icon as any} /></span>
+              <span class="val__n num">{v.n}</span>
+            </div>
+            <h3 class="h3">{v.t}</h3>
+            <p>{v.d}</p>
+          </div>
+        ))}
+      </div>
+      <div class="cafe panel panel--wine" data-reveal>
+        <span class="cafe__deco" aria-hidden="true"></span>
+        <div class="cafe__img photo">
+          <Image src={imgLatte} alt="三ツ目珈琲のカフェラテ" widths={[820]} sizes="(max-width: 640px) 90vw, 520px" />
+        </div>
+        <div class="cafe__txt">
+          <p class="eyebrow eyebrow--light">自分の店で困ったから、作りました</p>
+          <h3 class="cafe__h">机の上の製品ではなく、<br />毎日の営業で回している仕組みです。</h3>
+          <p>
+            三ツ目珈琲のシフト集めも、出退勤も、壊れ物の報告も、自分たちで作った仕組みで動いています。
+            スタッフの「ここが分かりにくい」をその場で直してきたので、小さなお店の現場に合った形になっています。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS -->
+  <section class="sec sec--white" aria-labelledby="biz-h">
+    <div class="container">
+      <p class="eyebrow">事業内容</p>
+      <h2 id="biz-h" class="h2">合同会社Giornoがしていること。</h2>
+      <p class="lead">コンサルティング、飲食、プロダクトの開発・提供、AI エージェントの導入。4つの仕事は「現場で使い続けられる仕組み」という1つの軸でつながっています。</p>
+      <div class="biz">
+        <a class="bizc bizc--wine" href="/services/#consulting" data-reveal>
+          <div class="bizc__img"><img src="/assets/illust/consulting.svg" alt="" width="480" height="320" loading="lazy" /></div>
+          <div class="bizc__body">
+            <span class="bizc__k"><Icon name="compass" size={16} />コンサルティング</span>
+            <h3 class="h3">システム開発・ERP導入・AI導入</h3>
+            <p>大規模システムの開発プロジェクトから ERP の導入、AI 導入サポートなど、多岐に渡って実績があります。</p>
+            <span class="bizc__more">事業内容を見る →</span>
+          </div>
+        </a>
+        <a class="bizc bizc--sun" href={site.cafe.url} target="_blank" rel="noopener" data-reveal data-reveal-delay="1">
+          <div class="bizc__img"><Image src={imgTerrace} alt="三ツ目珈琲のテラス席" widths={[512]} sizes="(max-width: 640px) 90vw, 280px" /></div>
+          <div class="bizc__body">
+            <span class="bizc__k"><Icon name="coffee" size={16} />飲食事業</span>
+            <h3 class="h3">三ツ目珈琲</h3>
+            <p>東京都町田市の自社カフェ。ここで自分たちの仕組みを毎日使い、現場の声で改善しています。</p>
+            <span class="bizc__more">カフェのサイトへ ↗</span>
+          </div>
+        </a>
+        <a class="bizc bizc--green" href="/products/" data-reveal data-reveal-delay="2">
+          <div class="bizc__img bizc__img--app"><div class="bizc__phone"><PhoneShot src={shotPortal} alt="" /></div></div>
+          <div class="bizc__body">
+            <span class="bizc__k"><Icon name="box" size={16} />プロダクトの開発・提供</span>
+            <h3 class="h3">店長代理! ほか</h3>
+            <p>LINE など、お店がすでに使っているものの上で動く仕組みを開発し、提供しています。</p>
+            <span class="bizc__more">プロダクト一覧へ →</span>
+          </div>
+        </a>
+        <a class="bizc bizc--mint" href="/services/#ai-agent" data-reveal data-reveal-delay="3">
+          <div class="bizc__img"><img src="/assets/illust/ai-agent.svg" alt="" width="480" height="320" loading="lazy" /></div>
+          <div class="bizc__body">
+            <span class="bizc__k"><Icon name="bot" size={16} />AIエージェント導入</span>
+            <h3 class="h3">仕組みを、お客さまの環境に</h3>
+            <p>AI エージェントを使って、店長代理!のような仕組みをお客さまの環境に構築します。自分で作りたい方への自作支援も行っています。</p>
+            <span class="bizc__more">事業内容を見る →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="sec sec--mint" aria-labelledby="step-h">
+    <div class="container">
+      <div class="center">
+        <p class="eyebrow">ご相談の流れ</p>
+        <h2 id="step-h" class="h2">相談から伴走まで、4つのステップ。</h2>
+        <p class="lead">最初のご相談とヒアリングは無料です。無理なおすすめはしません。</p>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step" data-reveal data-reveal-delay={String(i % 4)}>
+            <span class="step__n num"><small>STEP</small>{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h3">{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec sec--white" aria-labelledby="faq-h">
+    <div class="container container--text">
+      <div class="center">
+        <p class="eyebrow">よくあるご質問</p>
+        <h2 id="faq-h" class="h2">ご相談の前に、よく聞かれること。</h2>
+      </div>
+      <div class="faqwrap"><Faq items={faqs} /></div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: clamp(48px, 7vw, 96px) 0 clamp(64px, 8vw, 104px); background: var(--g-fresh); }
+  .hero__blob { position: absolute; border-radius: 50%; pointer-events: none; }
+  .hero__blob--a { width: 620px; height: 620px; right: -160px; top: -240px; background: radial-gradient(circle, rgba(255, 237, 0, 0.32) 0%, rgba(255, 237, 0, 0) 68%); }
+  .hero__blob--b { width: 520px; height: 520px; left: -220px; bottom: -300px; background: radial-gradient(circle, rgba(10, 107, 30, 0.13) 0%, rgba(10, 107, 30, 0) 70%); }
+  .hero__in { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .hero__h { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.35; margin-top: 18px; }
+  .hero__lead { margin-top: 22px; font-size: clamp(15.5px, 1.6vw, 17px); color: var(--c-ink-2); max-width: 540px; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .hero__vis { position: relative; min-height: 460px; }
+  .hero__photo { position: absolute; left: 0; top: 10px; width: 82%; aspect-ratio: 3 / 2.2; border-radius: 32px; }
+  .hero__pour { position: absolute; left: 6%; bottom: 0; width: 34%; aspect-ratio: 1; border-radius: 50%; border: 6px solid #fff; }
+  .hero__phone { position: absolute; right: 0; bottom: -10px; width: 33%; transform: rotate(4deg); }
+  .hero__owl { position: absolute; z-index: 3; right: 30%; top: -4px; width: 76px; height: auto; border-radius: 20px; transform: rotate(-8deg);
+    box-shadow: 0 8px 18px rgba(35, 41, 31, 0.16); }
+
+  /* products (compact) */
+  .prodsec { background: #fff; padding: clamp(40px, 5vw, 60px) 0; }
+  .prod-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .h2--sm { font-size: clamp(20px, 2.4vw, 25px); }
+  .prod-head__all { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-round); font-weight: 700; font-size: 14.5px; text-decoration: none; white-space: nowrap; }
+  .prods { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+  .prod { flex: 1 1 380px; display: flex; align-items: center; gap: 18px; background: var(--g-green-soft); border-radius: var(--radius-lg);
+    padding: 18px 22px; text-decoration: none; color: var(--c-ink); transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+  a.prod:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); color: var(--c-ink); }
+  .prod__icon { flex: none; width: 60px; height: 60px; border-radius: 16px; box-shadow: 0 4px 10px rgba(35, 41, 31, 0.1); }
+  .prod__body { flex: 1; min-width: 0; }
+  .prod__name { font-size: 18px; }
+  .prod__sum { font-size: 14.5px; color: var(--c-ink-2); margin-top: 2px; line-height: 1.7; }
+  .prod__more { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--g-green); color: #fff; transition: transform 0.2s; }
+  a.prod:hover .prod__more { transform: translateX(3px); }
+  .prod--other { flex: 0 0 140px; justify-content: center; background: transparent; border: 1.5px dashed var(--c-line); }
+  .prod__other { font-family: var(--font-round); font-size: 17px; font-weight: 700; color: var(--c-muted); letter-spacing: 0.1em; }
+
+  /* values */
+  .br-pc { display: inline; }
+  .vals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .val { background: #fff; border-radius: var(--radius-lg); padding: 30px 26px; box-shadow: var(--shadow-sm); }
+  .val__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .val__n { font-size: 40px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(10, 107, 30, 0.35); }
+  .val h3 { margin-bottom: 10px; }
+  .val p { font-size: 15px; color: var(--c-ink-2); }
+  .cafe { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 4vw, 48px); align-items: center; margin-top: 64px; }
+  .cafe__deco { position: absolute; width: 420px; height: 420px; right: -140px; bottom: -220px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%); pointer-events: none; }
+  .cafe__img { aspect-ratio: 820 / 520; border-radius: 26px; }
+  .cafe__txt { position: relative; }
+  .cafe__h { font-size: clamp(21px, 2.5vw, 28px); margin: 14px 0 14px; line-height: 1.55; }
+  .cafe__txt p:not(.eyebrow) { color: rgba(255, 255, 255, 0.9); font-size: 15px; }
+
+  /* business */
+  .biz { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 44px; }
+  .bizc { display: flex; flex-direction: column; border-radius: var(--radius-lg); overflow: hidden; text-decoration: none; color: var(--c-ink);
+    background: var(--c-cream); transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
+  .bizc:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); color: var(--c-ink); }
+  .bizc--wine { background: var(--g-wine-soft); }
+  .bizc--sun { background: linear-gradient(135deg, #fffbe2 0%, #fff1a8 100%); }
+  .bizc--green { background: var(--g-green-soft); }
+  .bizc--mint { background: linear-gradient(135deg, #f6fbef 0%, #e4f2dd 100%); }
+  .bizc__img { aspect-ratio: 3 / 2; overflow: hidden; }
+  .bizc__img img { width: 100%; height: 100%; object-fit: cover; }
+  .bizc__img--app { background: var(--g-green); position: relative; }
+  .bizc__phone { position: absolute; left: 50%; top: 18px; width: 44%; transform: translateX(-50%); }
+  .bizc__body { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 22px; flex: 1; }
+  .bizc__k { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-round); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--c-wine); }
+  .bizc--green .bizc__k, .bizc--mint .bizc__k { color: var(--c-green); }
+  .bizc--sun .bizc__k { color: #7a5d00; }
+  .bizc p { font-size: 14.5px; color: var(--c-ink-2); }
+  .bizc__more { margin-top: auto; padding-top: 10px; font-family: var(--font-round); font-weight: 700; color: var(--c-green); font-size: 14px; }
+
+  /* steps */
+  .steps { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; }
+  .step { background: #fff; border-radius: var(--radius-lg); padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 8px; position: relative; box-shadow: var(--shadow-sm); }
+  .step:not(:last-child)::after { content: ""; position: absolute; right: -14px; top: 40px; width: 10px; height: 10px; border-top: 3px solid var(--c-sun); border-right: 3px solid var(--c-sun); transform: rotate(45deg); }
+  .step__n { display: flex; align-items: baseline; gap: 6px; font-size: 30px; color: var(--c-green); line-height: 1; }
+  .step__n small { font-size: 12px; letter-spacing: 0.12em; color: var(--c-muted); }
+  .step p { font-size: 14.5px; color: var(--c-ink-2); }
+  .faqwrap { margin-top: 36px; }
+
+  @media (max-width: 1080px) { .biz { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 960px) {
+    .hero__in { grid-template-columns: 1fr; }
+    .hero__vis { min-height: 400px; max-width: 560px; margin: 0 auto; width: 100%; }
+    .vals, .steps { grid-template-columns: repeat(2, 1fr); }
+    .step::after { display: none; }
+    .br-pc { display: none; }
+  }
+  @media (max-width: 640px) {
+    .vals, .biz, .steps { grid-template-columns: 1fr; }
+    .cafe { grid-template-columns: 1fr; }
+    .hero__vis { min-height: 330px; }
+    .hero__photo { width: 88%; }
+    .hero__owl { width: 60px; right: 34%; }
+    .prod--other { flex: 1 1 100%; padding: 12px; }
+  }
+</style>

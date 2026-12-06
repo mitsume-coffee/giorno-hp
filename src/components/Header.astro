@@ -1,0 +1,82 @@
+---
+import { nav, site } from '../data/site';
+interface Props { product?: boolean }
+const { product = false } = Astro.props;
+const current = Astro.url.pathname;
+const isCurrent = (href: string) => current === href || (href === '/products/' && product);
+---
+
+<header class="hdr">
+  <div class="container hdr__in">
+    <a class="hdr__brand" href="/" aria-label={`${site.name} トップへ`}>
+      <img src="/assets/giorno-logo.svg" alt={site.name} width="138" height="47" />
+      {product && <span class="hdr__sub">店長代理!</span>}
+    </a>
+
+    <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="gnav" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="gnav" class="hdr__nav" aria-label="サイト内">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+      <a class="btn btn--primary btn--sm" href="/soudan/">相談する</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid rgba(232, 227, 214, 0.7);
+  }
+  .hdr__in { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; }
+  .hdr__brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--c-ink); }
+  .hdr__brand img { width: 138px; height: auto; }
+  .hdr__sub { font-family: var(--font-round); font-weight: 700; font-size: 15px; padding-left: 12px; border-left: 1px solid var(--c-line); }
+  .hdr__nav { display: flex; align-items: center; gap: 22px; }
+  .hdr__nav ul { list-style: none; display: flex; gap: 22px; padding: 0; margin: 0; }
+  .hdr__nav a:not(.btn) {
+    text-decoration: none; color: var(--c-ink); font-family: var(--font-round); font-weight: 700; font-size: 14.5px;
+    padding: 6px 0; border-bottom: 2.5px solid transparent; transition: border-color 0.2s, color 0.2s;
+  }
+  .hdr__nav a:not(.btn):hover { color: var(--c-green); }
+  .hdr__nav a[aria-current="page"] { color: var(--c-green); border-bottom-color: var(--c-sun); }
+  .hdr__toggle { display: none; }
+
+  @media (max-width: 820px) {
+    .hdr__toggle {
+      display: grid; gap: 5px; width: 44px; height: 44px; place-content: center;
+      background: none; border: 1px solid var(--c-line); border-radius: 10px; cursor: pointer;
+    }
+    .hdr__toggle span { width: 20px; height: 2px; background: var(--c-ink); border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
+    .hdr__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hdr__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .hdr__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .hdr__nav {
+      display: none; position: absolute; left: 0; right: 0; top: 100%;
+      flex-direction: column; align-items: stretch; gap: 8px;
+      background: #fff; border-bottom: 1px solid var(--c-line); padding: 14px var(--gutter) 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .hdr__nav.is-open { display: flex; }
+    .hdr__nav ul { flex-direction: column; gap: 2px; }
+    .hdr__nav ul a { display: block; padding: 10px 4px; }
+    .hdr__nav .btn { margin-top: 6px; justify-content: center; }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.hdr__toggle');
+  const nav = document.getElementById('gnav');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('is-open', !open);
+  });
+</script>

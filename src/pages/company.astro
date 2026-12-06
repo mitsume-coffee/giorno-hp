@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { breadcrumb } from '../data/ld';
+
+const title = '会社概要';
+const description =
+  `${site.name}の会社概要。設立${site.foundedLabel}、代表社員 ${site.representative}、${site.address.full}。カフェ「${site.cafe.name}」の運営、店舗向けスタッフ業務パッケージ「${site.product.name}」の開発・提供、システム開発・ERP導入・AI導入のコンサルティング、AIエージェントの導入を行っています。`;
+
+const rows = [
+  ['商号', site.name],
+  ['代表者', `代表社員　${site.representative}`],
+  ['設立', site.foundedLabel],
+  ['資本金', site.capital],
+  ['所在地', site.address.full],
+  ['連絡先', site.email],
+];
+---
+
+<Base title={title} description={description} path="/company/" jsonLd={[breadcrumb([{ name: '会社概要', path: '/company/' }])]}>
+  <PageHead eyebrow="会社概要" title="会社概要" lead="自社でカフェを営みながら、お店と現場の仕組みづくりをしている、東京都町田市の小さな会社です。" />
+
+  <section class="sec">
+    <div class="container container--text">
+      <table class="co">
+        <tbody>
+          {rows.map(([k, v]) => (
+            <tr><th scope="row">{k}</th><td>{k === '連絡先' ? <a href={`mailto:${v}`}>{v}</a> : v}</td></tr>
+          ))}
+          <tr>
+            <th scope="row">事業内容</th>
+            <td>
+              <ul>
+                <li>飲食事業（カフェ「<a href={site.cafe.url} target="_blank" rel="noopener">{site.cafe.name}</a>」の運営）</li>
+                <li>店舗向けスタッフ業務パッケージ「<a href="/tencho-daiko/">{site.product.name}</a>」の開発・提供</li>
+                <li>コンサルティング（システム開発プロジェクト、ERP・業務システムの導入、AI 導入サポート）</li>
+                <li>AI エージェント導入（AI エージェントを用いた仕組みの構築、導入支援スクリプトによる自作支援）</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="phil" data-reveal>
+        <p class="eyebrow eyebrow--light">私たちの考え</p>
+        <h2 class="phil__h">作って終わりではなく、<br />現場で使い続けられる形にする。</h2>
+        <p>
+          仕組みは、作った瞬間ではなく、毎日使われてはじめて役に立ちます。
+          私たちは自分たちのカフェで、自分たちの作った仕組みを使っています。
+          だから、「現場で続くかどうか」を基準に、お店や現場の困りごとに向き合います。
+        </p>
+      </div>
+
+      <p class="updated">最終更新: 2026年12月6日</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .sec { padding: clamp(48px, 6vw, 80px) 0; }
+  .co { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .co th, .co td { padding: 16px 18px; text-align: left; vertical-align: top; border-top: 1px solid var(--c-line); font-size: 15.5px; }
+  .co tr:first-child th, .co tr:first-child td { border-top: 0; }
+  .co th { width: 30%; background: var(--c-mint); font-family: var(--font-round); font-weight: 700; color: var(--c-green-deep); white-space: nowrap; }
+  .co ul { padding-left: 1.2em; display: grid; gap: 4px; }
+  .phil { position: relative; overflow: hidden; margin-top: 48px; background: var(--g-wine); color: #fff; border-radius: var(--radius-xl); padding: clamp(28px, 5vw, 48px); }
+  .phil::after { content: ""; position: absolute; width: 320px; height: 320px; right: -120px; bottom: -160px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); }
+    .phil__h { font-size: clamp(21px, 2.7vw, 28px); margin: 14px 0 14px; line-height: 1.55; }
+  .phil p:not(.eyebrow) { color: rgba(255, 255, 255, 0.9); position: relative; }
+  .updated { margin-top: 28px; font-size: 13px; color: var(--c-muted); text-align: right; }
+  @media (max-width: 560px) { .co th, .co td { display: block; width: 100%; } .co th { border-top: 1px solid var(--c-line); } .co td { border-top: 0; padding-top: 8px; } }
+</style>

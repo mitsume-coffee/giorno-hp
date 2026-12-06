@@ -1,0 +1,44 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+interface Props { heading?: string; text?: string; }
+const {
+  heading = 'まずは、お店の状況をお聞かせください。',
+  text = 'スタッフ人数、シフトの締め方、いま困っていること。30分ほどのヒアリングから始めます。無理なおすすめはしません。',
+} = Astro.props;
+---
+
+<section class="cta" aria-labelledby="cta-h">
+  <div class="container">
+    <div class="cta__panel" data-reveal>
+      <span class="cta__deco cta__deco--a" aria-hidden="true"></span>
+      <span class="cta__deco cta__deco--b" aria-hidden="true"></span>
+      <div class="cta__txt">
+        <p class="eyebrow eyebrow--light">ご相談・お問い合わせ</p>
+        <h2 id="cta-h" class="cta__h">{heading}</h2>
+        <p class="cta__t">{text}</p>
+      </div>
+      <div class="cta__act">
+        <Button href="/soudan/" variant="accent" size="lg">相談フォームへ（無料） <span class="arrow">→</span></Button>
+        <p class="cta__mail"><Icon name="mail" size={18} /> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { padding: clamp(56px, 7vw, 96px) 0; background: var(--c-bg); }
+  .cta__panel { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.35fr 1fr; gap: 36px; align-items: center;
+    background: var(--g-green); color: #fff; border-radius: var(--radius-xl); padding: clamp(32px, 5vw, 64px); }
+  .cta__deco { position: absolute; border-radius: 50%; pointer-events: none; }
+  .cta__deco--a { width: 360px; height: 360px; right: -110px; top: -150px; background: radial-gradient(circle, rgba(255, 237, 0, 0.35) 0%, rgba(255, 237, 0, 0) 70%); }
+  .cta__deco--b { width: 260px; height: 260px; left: -90px; bottom: -130px; background: rgba(255, 255, 255, 0.07); }
+  .cta__txt, .cta__act { position: relative; }
+  .cta__h { font-size: clamp(24px, 3vw, 34px); margin-top: 14px; }
+  .cta__t { margin-top: 14px; color: rgba(255, 255, 255, 0.9); max-width: 560px; }
+  .cta__act { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .cta__mail { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: rgba(255, 255, 255, 0.9); }
+  .cta__mail a { color: #fff; }
+  @media (max-width: 760px) { .cta__panel { grid-template-columns: 1fr; } }
+</style>

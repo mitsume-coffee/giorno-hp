@@ -1,0 +1,36 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'accent' | 'wine' | 'ghost' | 'light';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+const { href, variant = 'primary', size = 'md', class: cls = '' } = Astro.props;
+---
+
+<a href={href} class:list={['btn', `btn--${variant}`, `btn--${size}`, cls]}><slot /></a>
+
+<style is:global>
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--font-round); font-weight: 700; letter-spacing: 0.04em; text-decoration: none; border-radius: 999px; line-height: 1.2;
+    border: 1.5px solid transparent; white-space: nowrap;
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background-color 0.2s, background-position 0.4s var(--ease), color 0.2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn--sm { padding: 9px 18px; font-size: 13.5px; }
+  .btn--md { padding: 13px 26px; font-size: 15px; }
+  .btn--lg { padding: 16px 32px; font-size: 16.5px; }
+  .btn--primary { background: var(--g-green); background-size: 160% 100%; background-position: 0 0; color: #fff; box-shadow: 0 6px 16px rgba(10, 107, 30, 0.22); }
+  .btn--primary:hover { background-position: 100% 0; color: #fff; box-shadow: 0 10px 24px rgba(10, 107, 30, 0.3); }
+  .btn--accent { background: linear-gradient(135deg, #fff35c 0%, var(--c-sun) 100%); color: var(--c-ink); }
+  .btn--accent:hover { background: #ffe600; color: var(--c-ink); box-shadow: 0 8px 20px rgba(255, 237, 0, 0.35); }
+  .btn--wine { background: var(--c-wine); color: #fff; }
+  .btn--wine:hover { background: var(--c-wine-deep); color: #fff; box-shadow: 0 8px 20px rgba(109, 18, 38, 0.25); }
+  .btn--ghost { background: #fff; color: var(--c-green); border-color: rgba(10, 107, 30, 0.35); }
+  .btn--ghost:hover { background: var(--c-green-soft); color: var(--c-green-deep); }
+  .btn--light { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.6); }
+  .btn--light:hover { background: rgba(255,255,255,0.24); color: #fff; }
+  .btn .arrow { font-size: 1.05em; transition: transform 0.2s; }
+  .btn:hover .arrow { transform: translateX(3px); }
+</style>

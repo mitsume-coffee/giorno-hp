@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="シフトや連絡のことでモヤモヤしている店長のイラスト">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8cf"/><stop offset="1" stop-color="#e6f3dc"/>
+    </linearGradient>
+    <clipPath id="c"><circle cx="200" cy="200" r="190"/></clipPath>
+  </defs>
+  <circle cx="200" cy="200" r="190" fill="url(#bg)"/>
+  <g clip-path="url(#c)">
+    <!-- body -->
+    <path d="M92 410 C92 330 136 296 200 296 C264 296 308 330 308 410 Z" fill="#efe6d2"/>
+    <path d="M152 306 L248 306 L266 410 L134 410 Z" fill="#0a6b1e"/>
+    <path d="M160 306 L186 268 M240 306 L214 268" stroke="#0a6b1e" stroke-width="7" stroke-linecap="round"/>
+    <rect x="172" y="340" width="56" height="34" rx="8" fill="#0d7d25"/>
+    <rect x="186" y="256" width="28" height="44" rx="12" fill="#eebf98"/>
+    <!-- raised arm -->
+    <path d="M286 360 Q312 300 268 262" fill="none" stroke="#efe6d2" stroke-width="30" stroke-linecap="round"/>
+  </g>
+  <!-- head -->
+  <circle cx="143" cy="222" r="11" fill="#f4caa6"/>
+  <circle cx="257" cy="222" r="11" fill="#f4caa6"/>
+  <circle cx="200" cy="216" r="58" fill="#f8d7b8"/>
+  <path d="M141 214 C136 164 172 146 204 147 C242 148 266 172 259 216 C252 192 232 180 206 181 C182 182 160 194 141 214 Z" fill="#3b2a22"/>
+  <path d="M170 206 L189 199 M230 206 L211 199" stroke="#3b2a22" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="181" cy="223" r="5" fill="#3b2a22"/>
+  <circle cx="219" cy="223" r="5" fill="#3b2a22"/>
+  <circle cx="168" cy="240" r="8" fill="#f2a59c" opacity=".55"/>
+  <circle cx="232" cy="240" r="8" fill="#f2a59c" opacity=".55"/>
+  <path d="M187 251 q6.5 -6 13 0 q6.5 6 13 0" fill="none" stroke="#3b2a22" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- hand on cheek -->
+  <circle cx="258" cy="252" r="17" fill="#f8d7b8"/>
+  <!-- sweat -->
+  <path d="M274 176 q8 12 0 18 q-8 -6 0 -18 z" fill="#8cc8f0"/>
+  <!-- moyamoya -->
+  <path d="M138 104 C150 70 182 124 196 86 S236 58 246 92 S206 128 190 100 S222 56 262 82 S270 120 240 116" fill="none" stroke="#6d1226" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- calendar -->
+  <g transform="translate(40 128) rotate(-10)">
+    <rect width="76" height="70" rx="10" fill="#fff"/>
+    <rect width="76" height="20" rx="10" fill="#0a6b1e"/>
+    <rect y="12" width="76" height="8" fill="#0a6b1e"/>
+    <g fill="#d9e8d4"><rect x="10" y="30" width="12" height="10" rx="2"/><rect x="32" y="30" width="12" height="10" rx="2"/><rect x="54" y="30" width="12" height="10" rx="2"/><rect x="10" y="48" width="12" height="10" rx="2"/><rect x="54" y="48" width="12" height="10" rx="2"/></g>
+    <text x="38" y="58" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-weight="700" font-size="17" fill="#6d1226" text-anchor="middle">?</text>
+  </g>
+  <!-- clock -->
+  <g transform="translate(330 136)">
+    <circle r="30" fill="#fff"/>
+    <circle r="30" fill="none" stroke="#ffd400" stroke-width="6"/>
+    <path d="M0 -15 V0 L11 8" fill="none" stroke="#22291f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- chat bubble -->
+  <g transform="translate(36 248)">
+    <path d="M14 0 H74 a14 14 0 0 1 14 14 V36 a14 14 0 0 1 -14 14 H30 L16 62 L18 50 H14 A14 14 0 0 1 0 36 V14 A14 14 0 0 1 14 0 Z" fill="#fff"/>
+    <circle cx="26" cy="25" r="5" fill="#0a6b1e"/><circle cx="44" cy="25" r="5" fill="#0a6b1e" opacity=".6"/><circle cx="62" cy="25" r="5" fill="#0a6b1e" opacity=".3"/>
+  </g>
+  <text x="330" y="232" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-weight="700" font-size="34" fill="#6d1226" text-anchor="middle">?</text>
+  <text x="300" y="84" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-weight="700" font-size="24" fill="#0a6b1e" text-anchor="middle" opacity=".7">?</text>
+</svg>
