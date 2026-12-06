@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ご相談フォーム | 合同会社Giorno</title>
-<meta name="description" content="合同会社Giornoへのご相談フォームです。店長代理の導入相談、システムコンサルティング、AIエージェント導入のご相談を受け付けています。">
+<meta name="description" content="合同会社Giornoへのご相談フォームです。店長代理!の導入相談、システムコンサルティング、AIエージェント導入のご相談を受け付けています。">
 <style>
   :root{
     --green:#0A6B1E; --yellow:#FFED00; --olive:#6D1226;
@@ -64,7 +64,7 @@
 <section>
   <div class="wrap">
     <h1>ご相談フォーム</h1>
-    <p class="sec-lead">店長代理の導入相談、システムコンサルティング、AIエージェント導入のご相談を受け付けています。送信いただくと、担当者あてにメールで届きます。内容を確認のうえ、折り返しご連絡します。</p>
+    <p class="sec-lead">店長代理!の導入相談、システムコンサルティング、AIエージェント導入のご相談を受け付けています。送信いただくと、担当者あてにメールで届きます。内容を確認のうえ、折り返しご連絡します。</p>
 
     <div class="form-card">
       <form id="soudanForm" novalidate>
@@ -88,8 +88,8 @@
           <label for="topic">ご相談の種類<span class="req">必須</span></label>
           <select id="topic" name="topic" required>
             <option value="">選択してください</option>
-            <option>店長代理（サービス利用）</option>
-            <option>店長代理（売り切り導入）</option>
+            <option>店長代理!（サービス利用）</option>
+            <option>店長代理!（売り切り導入）</option>
             <option>システムコンサルティング</option>
             <option>AIエージェント導入・システム構築</option>
             <option>その他</option>
@@ -118,12 +118,13 @@
   <div class="wrap">
     <div class="co">合同会社Giorno</div>
     <p>お問い合わせ：<a href="mailto:info@giorno.co.jp">info@giorno.co.jp</a><br>
-    店長代理の導入相談、システムコンサルティングのご相談は、メールでお気軽にどうぞ。</p>
+    店長代理!の導入相談、システムコンサルティングのご相談は、メールでお気軽にどうぞ。</p>
     <p style="margin-top:10px;"><a href="../privacy/">プライバシーポリシー</a></p>
   </div>
 </footer>
 
 <script>
+  // GASウェブアプリのURL（デプロイ後に設定する）
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbwNQRBsWAyLrOXeScaMe5OTJIPk3H1kjK7IZTH6hZo-_dMUt4zvikFs_cyODQb0grFU/exec";
   var form = document.getElementById('soudanForm');
   var btn = document.getElementById('submitBtn');
@@ -142,7 +143,7 @@
       btn.disabled = false; btn.classList.remove('sending'); label.textContent = '送信する';
       document.getElementById('formError').style.display = 'block';
     };
-    if(!ENDPOINT || ENDPOINT.indexOf('__') === 0){ setTimeout(done, 800); return; }
+    if(!ENDPOINT || ENDPOINT.indexOf('__') === 0){ setTimeout(done, 800); return; } // プレビュー用
     fetch(ENDPOINT, {method:'POST', body:data})
       .then(function(r){ return r.json(); })
       .then(function(j){ if(j && j.ok){ done(); } else { fail(); } })
